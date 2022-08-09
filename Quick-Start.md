@@ -42,13 +42,13 @@ docker-compose up -f docker-compose.yaml
 
 ### Registration
 
-To start user registration send get request to Gortas registration URL `<host:port>/gortas/v1/auth/{realm}/{flow}`
+To start user registration send get request to Gortas registration URL `<host:port>/gortas/v1/auth/{flow}`
 
-For example,  `http://localhost:8080/gortas/v1/auth/users/registration`
+For example,  `http://localhost:8080/gortas/v1/auth/registration`
 
 ```bash
 curl -v -H "Accept: application/json" \
- "http://localhost:8080/gortas/v1/auth/users/registration"
+ "http://localhost:8080/gortas/v1/auth/registration"
 *   Trying 127.0.0.1:8080...
 * TCP_NODELAY set
 * Connected to localhost (127.0.0.1) port 8080 (#0)
@@ -103,11 +103,11 @@ Fill `value` property for each callback and send the data back with `POST` reque
 ```bash
 curl -v -H "Accept: application/json" \
  --data '{"module":"registration","callbacks":[{"name":"email", "value":"test@test.com"},{"name":"name", "value":"John Doe"},{"name":"password", "value":"p@ssw0rd"}],"flowId":"38697bba-2680-4df6-8eb1-68159dd9b6a0"}' \
- "http://localhost:8080/gortas/v1/auth/users/registration"
+ "http://localhost:8080/gortas/v1/auth/registration"
 *   Trying 127.0.0.1:8080...
 * TCP_NODELAY set
 * Connected to localhost (127.0.0.1) port 8080 (#0)
-> POST /gortas/v1/auth/users/registration HTTP/1.1
+> POST /gortas/v1/auth/registration HTTP/1.1
 > Host: localhost:8080
 > User-Agent: curl/7.68.0
 > Accept: application/json
@@ -134,10 +134,10 @@ If registration successful, Gortas returns authentication token.
 
 ### Login
 
-Send GET request to Gortas URL: `http://localhost:8080/gortas/v1/auth/users/login`
+Send GET request to Gortas URL: `http://localhost:8080/gortas/v1/auth/login`
 
 ```bash
-curl -v -H "Accept: application/json" "http://localhost:8080/gortas/v1/auth/users/login"
+curl -v -H "Accept: application/json" "http://localhost:8080/gortas/v1/auth/login"
 *   Trying 127.0.0.1:8080...
 * TCP_NODELAY set
 * Connected to localhost (127.0.0.1) port 8080 (#0)
@@ -180,7 +180,7 @@ Set callbacks values and send the data back to the Gortas service:
 ```bash
 curl -v -H "Accept: application/json" \
 --data '{"module":"login","callbacks":[{"name":"login", "value":"test@test.com"},{"name":"password", "value":"p@ssw0rd"}],"flowId":"6a272730-09d3-4cef-b621-47b00404b37e"}' \
-"http://localhost:8080/gortas/v1/auth/users/login"
+"http://localhost:8080/gortas/v1/auth/login"
 *   Trying 127.0.0.1:8080...
 * TCP_NODELAY set
 * Connected to localhost (127.0.0.1) port 8080 (#0)
